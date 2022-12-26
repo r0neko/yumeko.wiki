@@ -36,7 +36,7 @@ Otherwise, you will receive an error message:
 ```
 
 ## Get all sessions for this user
-Make a GET request to `api/sessions` \
+Make a GET request to `/api/sessions` \
 You must have the `Authentication: Bearer <token>` header, otherwise you will fail to authenticate
 
 No parameters are required.
@@ -53,7 +53,7 @@ If successful, you will receive a list of sessions
 Errors look like above.
 
 ## Inject a packet
-Make a POST request to `api/session/<SESSION_UID>` \
+Make a POST request to `/api/session/<SESSION_UID>` \
 You must have the `Authentication: Bearer <token>` header, otherwise you will fail to authenticate
 
 This is a sample payload which will send a packet with Command ID **11(HAS_MAIL)**, status **1(SERVER_ACK)** and the field **9** that has the value **"727"** - in this case, it represents the number of mails received.
