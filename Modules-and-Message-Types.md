@@ -31,7 +31,8 @@ In **Yahoo! Messenger**, the services are split into modules. Following a decomp
 * com.yahoo.ymsg.webcam.signaling
 * com.yahoo.ymsg.yahooWidget
 
-Basically, these "modules" have some "observers" that allow to "watch" the client for specific Message Types and act accordingly. /
+Basically, these "modules" have some "observers" that allow to "watch" the client for specific Message Types and act accordingly.
+
 The following sections will describe the modules and the according message types registered within the module.
 
 # Alerts Module (com.yahoo.ymsg.alerts)
