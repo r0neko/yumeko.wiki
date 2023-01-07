@@ -39,7 +39,29 @@ The following sections will describe the modules and the according message types
 This module handles alerts for mails, news.
 
 ## ReceivePersonalsAlert (0x0E)
-Accepted Statuses - **SERVER_ACK** (1)
+Accepted Statuses - **SERVER_ACK** (1) \
+This shows an alert box when you receive messages in the Personals inbox, indicating how many you have received.
+
+![image](https://user-images.githubusercontent.com/23147725/211173295-311c9031-d3b2-4d91-962a-58f2f087bf57.png)
+
+Fields:
+* 39: NUMBER_OF_RECEIVED_MESSAGES
+
+Sample Payload for the Packet Injector:
+```json
+{
+    "payload": {
+        "command": 14,
+        "status": 1,
+        "fields": [
+            {
+                "key": 39,
+                "value": "123"
+            }
+        ]
+    }
+}
+```
 
 ## ReceiveAlert (0xE2)
 Accepted Statuses - **SERVER_ACK** (1)
@@ -52,7 +74,7 @@ Accepted Statuses - **SERVER_ACK** (1)
 
 ## ReceiveMailAlert (0x0B)
 Accepted Statuses - **SERVER_ACK** (1) \
-This shows an alert box when you receive mail messages, showing how many you got.
+This shows an alert box when you receive mail messages, showing how many you have received and/or some basic information regarding the e-mail.
 
 ![image](https://user-images.githubusercontent.com/23147725/211173214-9615d697-1ec8-4f86-b4f5-41017c4b21b4.png)
 
