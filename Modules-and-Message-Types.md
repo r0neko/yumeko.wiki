@@ -51,7 +51,7 @@ Accepted Statuses - **SERVER_ACK** (1)
 
 ## ReceiveMailAlert (0x0B)
 Accepted Statuses - **SERVER_ACK** (1) \
-This shows an alert box when you receive mail messages, showing how many you got. \ 
+This shows an alert box when you receive mail messages, showing how many you got.
 
 Fields:
 * 9: NUMBER_OF_RECEIVED_MAILS
