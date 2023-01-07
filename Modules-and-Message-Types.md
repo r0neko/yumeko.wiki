@@ -54,8 +54,36 @@ Accepted Statuses - **SERVER_ACK** (1)
 Accepted Statuses - **SERVER_ACK** (1) \
 This shows an alert box when you receive mail messages, showing how many you got.
 
+![image](https://user-images.githubusercontent.com/23147725/211173214-9615d697-1ec8-4f86-b4f5-41017c4b21b4.png)
+
 Fields:
 * 9: NUMBER_OF_RECEIVED_MAILS
+* 43: MAIL_FROM
+* 18: MAIL_SUBJECT
+
+Sample Payload for the Packet Injector:
+```json
+{
+    "payload": {
+        "command": 11,
+        "status": 1,
+        "fields": [
+            {
+                "key": 9,
+                "value": "123"
+            },
+            {
+                "key": 43,
+                "value": "MAIL_FROM"
+            },
+            {
+                "key": 18,
+                "value": "MAIL_SUBJECT"
+            }
+        ]
+    }
+}
+```
 
 ## ReceiveCalendarAlert (0x0D)
 Accepted Statuses - **SERVER_ACK** (1)
