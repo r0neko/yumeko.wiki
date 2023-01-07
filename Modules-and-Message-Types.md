@@ -45,7 +45,7 @@ This shows an alert box when you receive messages in the Personals inbox, indica
 ![image](https://user-images.githubusercontent.com/23147725/211173295-311c9031-d3b2-4d91-962a-58f2f087bf57.png)
 
 Fields:
-* 39: NUMBER_OF_RECEIVED_MESSAGES
+* 39: NUMBER_OF_RECEIVED_MESSAGES(number)
 
 Sample Payload for the Packet Injector:
 ```json
@@ -67,7 +67,34 @@ Sample Payload for the Packet Injector:
 Accepted Statuses - **SERVER_ACK** (1)
 
 ## ReceiveNewsAlert (0x12C)
-Accepted Statuses - **SERVER_ACK** (1)
+Accepted Statuses - **SERVER_ACK** (1) \
+Still experimenting, seems to show an alert box with custom text.
+
+![image](https://user-images.githubusercontent.com/23147725/211174247-645ec86c-88d7-4016-b26f-6f14524c6289.png)
+
+Fields:
+* 14: MESSAGE(string)
+* 133: ALERT_HEIGHT(number)
+
+Sample Payload for the Packet Injector:
+```json
+{
+    "payload": {
+        "command": 300,
+        "status": 1,
+        "fields": [
+            {
+                "key": 14,
+                "value": "HELLO WORLD"
+            },
+            {
+                "key": 133,
+                "value": "200"
+            }
+        ]
+    }
+}
+```
 
 ## ReceiveAuctionAlert (0x3C)
 Accepted Statuses - **SERVER_ACK** (1)
@@ -79,9 +106,9 @@ This shows an alert box when you receive mail messages, showing how many you hav
 ![image](https://user-images.githubusercontent.com/23147725/211173214-9615d697-1ec8-4f86-b4f5-41017c4b21b4.png)
 
 Fields:
-* 9: NUMBER_OF_RECEIVED_MAILS
-* 43: MAIL_FROM
-* 18: MAIL_SUBJECT
+* 9: NUMBER_OF_RECEIVED_MAILS(number)
+* 43: MAIL_FROM(string)
+* 18: MAIL_SUBJECT(string)
 
 Sample Payload for the Packet Injector:
 ```json
