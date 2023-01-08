@@ -137,7 +137,7 @@ Sample Payload for the Packet Injector:
 ## ReceiveCalendarAlert (0x0D)
 Accepted Statuses - **SERVER_ACK** (1)
 
-## Fields
+# Field Names
 
 This is a enumeration of the field names, as seen in the decompiled Yahoo! Messenger client, and can be found in **ymsglite.dll** (for Windows) and **libYMSG.dylib** (for MacOS)
 
