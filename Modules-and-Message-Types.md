@@ -39,13 +39,13 @@ The following sections will describe the modules and the according message types
 This module handles alerts for mails, news.
 
 ## ReceivePersonalsAlert (0x0E)
-Accepted Statuses - **SERVER_ACK** (1) \
+Accepted Statuses - **YES_STATUS_NOTIFY** (1) \
 This shows an alert box when you receive messages in the Personals inbox, indicating how many you have received.
 
 ![image](https://user-images.githubusercontent.com/23147725/211173295-311c9031-d3b2-4d91-962a-58f2f087bf57.png)
 
 Fields:
-* 39: NUMBER_OF_RECEIVED_MESSAGES(number)
+* **YMSG_FLD_NUM_PERSONAL_MSGS** (39): Number of received messages (number)
 
 Sample Payload for the Packet Injector:
 ```json
@@ -64,17 +64,17 @@ Sample Payload for the Packet Injector:
 ```
 
 ## ReceiveAlert (0xE2)
-Accepted Statuses - **SERVER_ACK** (1)
+Accepted Statuses - **YES_STATUS_NOTIFY** (1)
 
 ## ReceiveNewsAlert (0x12C)
-Accepted Statuses - **SERVER_ACK** (1) \
+Accepted Statuses - **YES_STATUS_NOTIFY** (1) \
 Still experimenting, seems to show an alert box with custom text.
 
 ![image](https://user-images.githubusercontent.com/23147725/211174247-645ec86c-88d7-4016-b26f-6f14524c6289.png)
 
 Fields:
-* 14: MESSAGE(string)
-* 133: ALERT_HEIGHT(number)
+* **YMSG_FLD_MSG** (14): The message (string)
+* **YMSG_FLD_ALERT_MIN_DIMENSION** (133): Seems to represent a minimum height? (number)
 
 Sample Payload for the Packet Injector:
 ```json
@@ -97,18 +97,18 @@ Sample Payload for the Packet Injector:
 ```
 
 ## ReceiveAuctionAlert (0x3C)
-Accepted Statuses - **SERVER_ACK** (1)
+Accepted Statuses - **YES_STATUS_NOTIFY** (1)
 
 ## ReceiveMailAlert (0x0B)
-Accepted Statuses - **SERVER_ACK** (1) \
+Accepted Statuses - **YES_STATUS_NOTIFY** (1) \
 This shows an alert box when you receive mail messages, showing how many you have received and/or some basic information regarding the e-mail.
 
 ![image](https://user-images.githubusercontent.com/23147725/211173214-9615d697-1ec8-4f86-b4f5-41017c4b21b4.png)
 
 Fields:
-* 9: NUMBER_OF_RECEIVED_MAILS(number)
-* 43: MAIL_FROM(string)
-* 18: MAIL_SUBJECT(string)
+* **YMSG_FLD_NUM_EMAILS** (9): Represents the number of received e-mails in total (number)
+* **YMSG_FLD_FROM_NAME** (43): The name of the sender (string)
+* **YMSG_FLD_MAIL_SUBJECT** (18): The subject of the mail (string)
 
 Sample Payload for the Packet Injector:
 ```json
@@ -135,11 +135,49 @@ Sample Payload for the Packet Injector:
 ```
 
 ## ReceiveCalendarAlert (0x0D)
-Accepted Statuses - **SERVER_ACK** (1)
+Accepted Statuses - **YES_STATUS_NOTIFY** (1)
+
+# Status Names
+
+This is an enumeration of the status names, as seen in the decompiled Yahoo! Messenger client, and can be found in **ymsglite.dll** (for Windows) and **libYMSG.dylib** (for MacOS)
+
+```cpp
+enum ymsg_status {
+	YES_STATUS_DUPLICATE = -3,
+	YES_STATUS_ERR = -1,
+	YES_STATUS_OK = 0,
+	YES_STATUS_NOTIFY = 1,
+	YES_STATUS_NOT_AVAILABLE = 2,
+	YES_STATUS_NEW_BUDDYOF = 3,
+	YES_STATUS_PARTIAL_LIST = 5,
+	YES_STATUS_SAVED_MESG = 6,
+	YES_STATUS_BUDDYOF_DENIED = 7,
+	YES_STATUS_INVALID_USER = 8,
+	YES_STATUS_CHUNKING = 9,
+	YES_STATUS_INVITED = 11,
+	YES_STATUS_DONT_DISTURB = 12,
+	YES_STATUS_DISTURB_ME = 13,
+	YES_STATUS_NEW_BUDDYOF_AUTH = 15,
+	YES_STATUS_WEB_MESG = 16,
+	YES_STATUS_ACK = 18,
+	YES_STATUS_RELOGIN = 19,
+	YES_STATUS_SPECIFIC_SNDR = 22,
+	YES_STATUS_INCOMP_VERSION = 24,
+	YES_STATUS_REQUEST = 26,
+	YES_STATUS_SMS_CARRIER = 29,
+	YES_STATUS_ISGROUP_IM = 33,
+	STATUS_PRELOGIN_SUCCEEDED = 100,
+	STATUS_SERVE = 101,
+	STATUS_FD_CONNECT_SUCCESS = 102,
+	YES_STATUS_CMD_SENT_ACK = 1000,
+	YES_STATUS_KNOWN_USER = 0x5A55AA56,
+	YES_STATUS_UNKNOWN_USER = 0x5A55AA55
+};
+```
 
 # Field Names
 
-This is a enumeration of the field names, as seen in the decompiled Yahoo! Messenger client, and can be found in **ymsglite.dll** (for Windows) and **libYMSG.dylib** (for MacOS)
+This is an enumeration of the field names, as seen in the decompiled Yahoo! Messenger client, and can be found in **ymsglite.dll** (for Windows) and **libYMSG.dylib** (for MacOS)
 
 ```cpp
 enum ymsg_fields {
