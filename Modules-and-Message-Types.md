@@ -107,7 +107,8 @@ This shows an alert box when you receive mail messages, showing how many you hav
 
 Fields:
 * **YMSG_FLD_NUM_EMAILS** (9): Represents the number of received e-mails in total (number)
-* **YMSG_FLD_FROM_NAME** (43): The name of the sender (string)
+* **YMSG_FLD_FROM_EMAIL** (42): The e-mail address of the sender (string)
+* **YMSG_FLD_FROM_NAME** (43): The name of the sender (string) (optional, takes priority)
 * **YMSG_FLD_MAIL_SUBJECT** (18): The subject of the mail (string)
 
 Sample Payload for the Packet Injector:
