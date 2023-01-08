@@ -138,6 +138,33 @@ Sample Payload for the Packet Injector:
 ## YES_CALENDAR_ALERT (0x0D)
 Accepted Statuses - **YES_STATUS_NOTIFY** (1)
 
+# Profiles Module (com.yahoo.ymsg.profiles)
+This module handles profile activities.
+
+## YES_ACTIVATE_ID (0x07)
+Accepted Statuses - **YES_STATUS_NOTIFY** (1) \
+No reaction from the client when sending this packet.
+
+Fields:
+- **YMSG_FLD_USER_ID** (3): the username of the target user (string)
+
+
+## YES_DEACTIVATE_ID (0x08)
+Accepted Statuses - **YES_STATUS_NOTIFY** (1) \
+No reaction from the client when sending this packet.
+
+Fields:
+- **YMSG_FLD_USER_ID** (3): the username of the target user (string)
+
+## YES_PRELOGIN_DATA (0x55)
+Accepted Statuses - **YES_STATUS_OK** (0) \
+Part of a series of packets that are sent when the login was successful.
+
+Fields:
+- **YMSG_FLD_IDENTITY_LIST** (89): A comma-separated list of usernames (probably the online users?) (string)
+
+
+
 # Message Type Names
 
 This is an enumeration of the message type names, as seen in the decompiled Yahoo! Messenger client, and can be found in **ymsglite.dll** (for Windows) and **libYMSG.dylib** (for MacOS)
