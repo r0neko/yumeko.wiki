@@ -164,6 +164,81 @@ Fields:
 - **YMSG_FLD_IDENTITY_LIST** (89): A comma-separated list of usernames (probably the online users?) (string)
 
 
+# Presence Module (com.yahoo.ymsg.presence)
+This module manages the presence status of the users.
+
+## YES_USER_LOGIN (0x01)
+Accepted Statuses - **YES_STATUS_NOTIFY** (1)
+This packet is sent to signal the fact that an user has connected. It will show an alert in the bottom right corner and play a sound by default.
+
+![image](https://user-images.githubusercontent.com/23147725/211221519-14f4b502-18d0-422f-b471-24f4dcc494e8.png)
+
+Fields:
+- **YMSG_FLD_AWAY_STATUS** (10): away status (number)
+- **YMSG_FLD_BUDDY** (7): username (string) (MUST BE LAST)
+
+Unexplored fields at the time of writing(must go before the YMSG_FLD_BUDDY field):
+- **YMSG_FLD_FLAG** (13) - location? (number)
+- **YMSG_FLD_IDLE_TIME** (137) - idle time (number)
+- **YMSG_FLD_AVATAR_HASH** (197) - avatar hash (string)
+- **YMSG_FLD_STATUS_LINK_TYPE** (187) - custom status link type (number)
+- **YMSG_FLD_STATUS_DATA** (184) - link data (string)
+- **YMSG_FLD_ICON_CHECKSUM** (192) - icon checksum (binary?)
+- **YMSG_FLD_AVATAR_MOOD_ID** (191) - avatar mood (string)
+- **YMSG_FLD_AVATAR_ZOOM** (205) - avatar zoom (string)
+- **YMSG_FLD_AVATAR_USER** (198) - avatar system ID (number)
+- **YMSG_FLD_SHOW_MY_AVATAR_IN_FRIEND_TREE** (213) - show avatar in list? (number)
+- **YMSG_FLD_CLOUD_ID** (241) - cloud(does that mean status of some sort?) (number)
+- **YMSG_FLD_AWAY_MSG** (19) - status custom message (string)
+- **YMSG_FLD_PORT** (17) - port? (number)
+- **YMSG_FLD_DEVICE_TYPE** (60) - device type (number)
+- **YMSG_FLD_CUSTOM_DND_STATUS** (47) - DND status (number)
+- **YMSG_FLD_SESSION_ID** (11) - session ID (number)
+
+Sample Payload for the Packet Injector:
+```json
+{
+    "payload": {
+        "command": 1,
+        "status": 1,
+        "fields": [
+            {
+                "key": 10,
+                "value": "0"
+            },
+            {
+                "key": 7,
+                "value": "yumeko"
+            }
+        ]
+    }
+}
+```
+
+## YES_USER_LOGOFF (0x02)
+Accepted Statuses - **YES_STATUS_NOTIFY** (1)
+This packet is sent to signal the fact that an user has disconnected. It will show an alert in the bottom right corner and play a sound by default.
+
+![image](https://user-images.githubusercontent.com/23147725/211221617-b2632d09-5010-4703-8a81-44d936d79c77.png)
+
+Fields:
+- **YMSG_FLD_BUDDY** (7): username (string)
+
+Sample Payload for the Packet Injector:
+```json
+{
+    "payload": {
+        "command": 2,
+        "status": 1,
+        "fields": [
+            {
+                "key": 7,
+                "value": "yumeko"
+            }
+        ]
+    }
+}
+```
 
 # Message Type Names
 
