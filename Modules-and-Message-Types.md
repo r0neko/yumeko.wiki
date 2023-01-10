@@ -285,7 +285,7 @@ Sample Payload for the Packet Injector:
 ## YES_BUDDY_AUTHORIZE (0xD6)
 Accepted Statuses - **YES_STATUS_NOTIFY** (1) or **YES_STATUS_NEW_BUDDYOF** (3) \
 Sent in a friend invite request. Different situations may occur depending on the status of this message. \
-If the status is **YES_STATUS_NOTIFY** (1), then if there was an invite pending for the specified, it will remove the pending status. \
+If the status is **YES_STATUS_NOTIFY** (1), then if there was an invite pending for the specified user, it will remove the pending status. \
 It means that the request was accepted successfully.
 
 Fields:
