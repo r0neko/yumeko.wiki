@@ -245,7 +245,7 @@ This module manages the buddies in a group and the friend requests.
 
 ## YES_ACCEPT_MSGR_INVITE (0xE5)
 Accepted Statuses - **YES_STATUS_NOTIFY** (1) \
-Sent when a friend request is accepted. It will add the friend to the specified group. Seems to also open an IM session with them.
+It will add the friend to the specified group. Seems to also open an IM session with them.
 
 Fields:
 - **YMSG_FLD_BUDDY_GRP_NAME** (65): the target group name (string)
