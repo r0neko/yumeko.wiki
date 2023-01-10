@@ -282,6 +282,93 @@ Sample Payload for the Packet Injector:
 }
 ```
 
+## YES_BUDDY_AUTHORIZE (0xD6)
+Accepted Statuses - **YES_STATUS_NOTIFY** (1) or **YES_STATUS_NEW_BUDDYOF** (3) \
+Sent in a friend invite request. Different situations may occur depending on the status of this message. \
+If the status is **YES_STATUS_NOTIFY** (1), then if there was an invite pending for the specified, it will remove the pending status. \
+It means that the request was accepted successfully.
+
+Fields:
+- **YMSG_FLD_LASTNAME** (254): the last name of the user (optional) (string)
+- **YMSG_FLD_FIRSTNAME** (216): the first name of the user (optional) (string)
+- **YMSG_FLD_SENDER** (4): the buddy's username (string)
+- **YMSG_FLD_TARGET_USER** (5): target user (us) (string)
+- **YMSG_FLD_MSG** (14): the message that was attached to the invite (needs to be provided only if the request is rejected) (string)
+- **YMSG_FLD_FLAG** (13): a flag that signals if it was accepted, which can be either 1 (successful) or 2 (denied) (number)
+
+Unexplored fields:
+- **YMSG_FLD_CLOUD_ID** (241): cloud? (number)
+
+If the flag is set to 2 (denied), it will show the rejection message:
+
+![image](https://user-images.githubusercontent.com/23147725/211665091-ce64c6d7-da85-40d5-b003-ede819c953e5.png)
+
+Sample Payload for the Packet Injector:
+```json
+{
+    "payload": {
+        "command": 214,
+        "status": 3,
+        "fields": [
+            {
+                "key": 4,
+                "value": "test"
+            },
+            {
+                "key": 5,
+                "value": "r0neko"
+            },
+            {
+                "key": 14,
+                "value": "Lorem ipsum sit dolor sit amet."
+            },
+            {
+                "key": 13,
+                "value": "2"
+            }
+        ]
+    }
+}
+```
+
+Otherwise, if the status is **YES_STATUS_NEW_BUDDYOF** (3), then a friend request alert box is shown.
+
+![image](https://user-images.githubusercontent.com/23147725/211665683-686e0a35-7211-4556-b9cb-2edbb68c4d1a.png)
+
+Fields:
+- **YMSG_FLD_LASTNAME** (254): the last name of the user (optional) (string)
+- **YMSG_FLD_FIRSTNAME** (216): the first name of the user (optional) (string)
+- **YMSG_FLD_SENDER** (4): the buddy's username (string)
+- **YMSG_FLD_TARGET_USER** (5): target user (us) (string)
+- **YMSG_FLD_MSG** (14): the message that was attached to the invite (optional) (string)
+
+Unexplored fields:
+- **YMSG_FLD_CLOUD_ID** (241): cloud? (number)
+
+Sample Payload for the Packet Injector:
+```json
+{
+    "payload": {
+        "command": 214,
+        "status": 3,
+        "fields": [
+            {
+                "key": 4,
+                "value": "test"
+            },
+            {
+                "key": 5,
+                "value": "r0neko"
+            },
+            {
+                "key": 14,
+                "value": "Lorem ipsum sit dolor sit amet."
+            }
+        ]
+    }
+}
+```
+
 # Message Type Names
 
 This is an enumeration of the message type names, as seen in the decompiled Yahoo! Messenger client, and can be found in **ymsglite.dll** (for Windows) and **libYMSG.dylib** (for MacOS)
