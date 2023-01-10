@@ -251,8 +251,8 @@ Fields:
 - **YMSG_FLD_BUDDY_GRP_NAME** (65): the target group name (string)
 - **YMSG_FLD_LASTNAME** (254): the last name of the user (optional) (string)
 - **YMSG_FLD_FIRSTNAME** (216): the first name of the user (optional) (string)
-- **YMSG_FLD_INVITEE_NAME** (51): the buddy's username? (string)
-- **YMSG_FLD_TARGET_USER** (5): target user(us) (string)
+- **YMSG_FLD_INVITEE_NAME** (51): the buddy's username (string)
+- **YMSG_FLD_TARGET_USER** (5): target user (us) (string)
 
 Unexplored fields:
 - **YMSG_FLD_CLOUD_ID** (241): cloud? (number)
