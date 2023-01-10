@@ -240,6 +240,48 @@ Sample Payload for the Packet Injector:
 }
 ```
 
+# Buddy Management Module (com.yahoo.ymsg.buddymanagement)
+This module manages the buddies in a group and the friend requests.
+
+## YES_ACCEPT_MSGR_INVITE (0xE5)
+Accepted Statuses - **YES_STATUS_NOTIFY** (1) \
+Sent when a friend request is accepted. It will add the friend to the specified group. Seems to also open an IM session with them.
+
+Fields:
+- **YMSG_FLD_BUDDY_GRP_NAME** (65): the target group name (string)
+- **YMSG_FLD_LASTNAME** (254): the last name of the user (optional) (string)
+- **YMSG_FLD_FIRSTNAME** (216): the first name of the user (optional) (string)
+- **YMSG_FLD_INVITEE_NAME** (51): the buddy's username? (string)
+- **YMSG_FLD_TARGET_USER** (5): target user(us) (string)
+
+Unexplored fields:
+- **YMSG_FLD_CLOUD_ID** (241): cloud? (number)
+- **YMSG_FLD_FROM_EMAIL** (42): the buddy's email? (string)
+
+Sample Payload for the Packet Injector:
+```json
+{
+    "payload": {
+        "command": 229,
+        "status": 1,
+        "fields": [
+            {
+                "key": 65,
+                "value": "Friends"
+            },
+            {
+                "key": 51,
+                "value": "test"
+            },
+            {
+                "key": 5,
+                "value": "r0neko"
+            }
+        ]
+    }
+}
+```
+
 # Message Type Names
 
 This is an enumeration of the message type names, as seen in the decompiled Yahoo! Messenger client, and can be found in **ymsglite.dll** (for Windows) and **libYMSG.dylib** (for MacOS)
