@@ -52,6 +52,29 @@ If successful, you will receive a list of sessions
 
 Errors look like above.
 
+## Get information about the current user
+Make a GET request to `/api/me` \
+You must have the `Authentication: Bearer <token>` header, otherwise you will fail to authenticate
+
+No parameters are required.
+
+If successful, you will receive some information about the user.
+
+```json
+{
+    "success": true,
+    "user": {
+        "id": 2,
+        "username": "r0neko",
+        "email": "talnacialexandru@yahoo.com",
+        "firstName": "Talnaci",
+        "lastName": "Alexandru"
+    }
+}
+```
+
+Errors look like above.
+
 ## Inject a packet
 Make a POST request to `/api/session/<SESSION_UID>` \
 You must have the `Authentication: Bearer <token>` header, otherwise you will fail to authenticate
