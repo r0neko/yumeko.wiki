@@ -369,6 +369,79 @@ Sample Payload for the Packet Injector:
 }
 ```
 
+## YES_RENAME_GROUP (0x89)
+Accepted Statuses - **YES_STATUS_NOTIFY** (1) \
+It signals the fact that a group was renamed.
+
+Fields:
+- **YMSG_FLD_BUDDY_GRP_NAME** (65): the target group name (string)
+- **YMSG_FLD_ERROR_CODE** (66): 0 if failed, 1 if success (number)
+- **YMSG_FLD_NEWBUDDYGRP_NAME** (67): the new group name (string)
+- **YMSG_FLD_CURRENT_ID** (1): our username (optional) (string)
+
+Sample Payload for the Packet Injector:
+```json
+{
+	"payload": {
+		"command": 137,
+		"status": 1,
+		"fields": [
+			{
+				"key": 65,
+				"value": "Friends"
+			},
+			{
+				"key": 66,
+				"value": "1"
+			},
+			{
+				"key": 67,
+				"value": "FriendsNewName"
+			}
+		]
+	}
+}
+
+```
+
+## YES_ADD_BUDDY (0x83)
+Accepted Statuses - **YES_STATUS_NOTIFY** (1) \
+It signals the fact that a friend was added in a group.
+
+Fields:
+- **YMSG_FLD_BUDDY_GRP_NAME** (65): the target group name (string)
+- **YMSG_FLD_ERROR_CODE** (66): 1 if failed, 0 if success (number)
+- **YMSG_FLD_CURRENT_ID** (1): our username (optional) (string)
+- **YMSG_FLD_BUDDY** (7): target username (string)
+
+Unexplored fields:
+- **YMSG_FLD_CLOUD_ID** (241): cloud? (number)
+- **YMSG_FLD_UNAUTH** (223): isUnauth (boolean as number)
+
+Sample Payload for the Packet Injector:
+```json
+{
+	"payload": {
+		"command": 131,
+		"status": 1,
+		"fields": [
+			{
+				"key": 65,
+				"value": "Friends"
+			},
+			{
+				"key": 66,
+				"value": "0"
+			},
+			{
+				"key": 7,
+				"value": "test"
+			}
+		]
+	}
+}
+```
+
 # Message Type Names
 
 This is an enumeration of the message type names, as seen in the decompiled Yahoo! Messenger client, and can be found in **ymsglite.dll** (for Windows) and **libYMSG.dylib** (for MacOS)
